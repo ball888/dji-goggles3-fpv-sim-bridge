@@ -38,6 +38,34 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _LAUNCHER = _REPO_ROOT / "shramko_goggles_link.py"
 _ADB = _REPO_ROOT / "tools" / "platform-tools" / "adb.exe"
 
+# Frozen (PyInstaller) build: this same exe runs the engine when given arguments
+# (see packaging/app_entry.py). The launcher is bundled, not a .py on disk, and
+# finds ffmpeg / adb / goggles-mods via orchestrator/_paths.py by itself.
+_FROZEN = bool(getattr(sys, "frozen", False))
+
+
+def _engine_cmd(argv: list) -> list:
+    """Command to run the engine with ``argv``.
+
+    Frozen: re-enter our own exe, which dispatches to the launcher's run().
+    Dev tree: python + the launcher script.
+    """
+    if _FROZEN:
+        return [sys.executable] + list(argv)
+    return [_python_exe(), str(_LAUNCHER)] + list(argv)
+
+
+def _engine_cwd(launcher: Path) -> str:
+    """A working directory that exists in both modes."""
+    if _FROZEN:
+        return str(Path(sys.executable).resolve().parent)
+    return str(launcher.parent)
+
+
+def _engine_ready(launcher: Path) -> bool:
+    """Frozen: the engine is bundled, so always ready. Dev: the script must exist."""
+    return True if _FROZEN else launcher.exists()
+
 # how long to wait for a short report subprocess (--list-monitors / --selfcheck)
 _REPORT_TIMEOUT_S = 30
 # how long to wait for a graceful stop before killing.
@@ -204,18 +232,18 @@ class EngineController:
             except Exception as e:  # noqa: BLE001
                 return {"ok": False, "error": "bad settings: %s" % e}
 
-            if not self._launcher.exists():
+            if not _engine_ready(self._launcher):
                 return {"ok": False, "error": "launcher not found: %s" % self._launcher}
 
             # best-effort bitrate via settings.json (no CLI flag exists).
             self._apply_bitrate(settings)
 
             self._stopping = False
-            cmd = [_python_exe(), str(self._launcher)] + argv
+            cmd = _engine_cmd(argv)
             try:
                 self._proc = subprocess.Popen(
                     cmd,
-                    cwd=str(self._launcher.parent),
+                    cwd=_engine_cwd(self._launcher),
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,
@@ -454,12 +482,12 @@ class Api:
     def _run_report(self, extra_argv: list) -> str:
         """Run a short report command (--list-monitors / --selfcheck) and
         return its combined stdout.  Raises on launcher-missing / timeout."""
-        if not self._launcher.exists():
+        if not _engine_ready(self._launcher):
             raise RuntimeError("launcher not found: %s" % self._launcher)
-        cmd = [_python_exe(), str(self._launcher), "--cli", "--no-update-check"] + extra_argv
+        cmd = _engine_cmd(["--cli", "--no-update-check"] + extra_argv)
         proc = subprocess.run(
             cmd,
-            cwd=str(self._launcher.parent),
+            cwd=_engine_cwd(self._launcher),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

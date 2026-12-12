@@ -67,6 +67,9 @@ and **ffmpeg with NVENC** on your PATH.
 
 Full guide, requirements and troubleshooting → **[QUICKSTART.md](QUICKSTART.md)**.
 
+> **Prefer no setup?** A standalone build bundles Python, ffmpeg and adb into a
+> single double-click app — nothing to install. See **[docs/BUILD.md](docs/BUILD.md)**.
+
 ## 🔧 How it works
 
 ```

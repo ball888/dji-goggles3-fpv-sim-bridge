@@ -25,7 +25,11 @@ if str(_REPO_ROOT) not in sys.path:
 
 from app.backend.engine import Api  # noqa: E402
 
-_FRONTEND = Path(__file__).resolve().parent / "frontend" / "index.html"
+if getattr(sys, "frozen", False):
+    # PyInstaller bundle: frontend ships as data under app/frontend/.
+    _FRONTEND = Path(sys._MEIPASS) / "app" / "frontend" / "index.html"
+else:
+    _FRONTEND = Path(__file__).resolve().parent / "frontend" / "index.html"
 
 # Set once the window exists; the emit callback (called from the engine's reader
 # thread) reads it.  A lock guards the hand-off and the evaluate_js call.
