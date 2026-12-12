@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FPV Sim to DJI Goggles 3 Bridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="title">FPV Sim <span class="arrow">&rarr;</span> DJI Goggles 3 <span class="ver" id="version"></span></div>
+    <div class="topbtns">
+      <button id="btnConnect" class="btn">Connect Goggles</button>
+      <button id="btnDisconnect" class="btn">Disconnect</button>
+      <span class="sep"></span>
+      <button id="btnStart" class="btn primary">Start Streaming</button>
+      <button id="btnStop" class="btn danger">Stop Streaming</button>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card" id="cardConn">
+      <div class="label">Connection Status</div>
+      <div><span id="connBadge" class="badge disconnected">Disconnected</span></div>
+      <div class="sub" id="connGoggles">No goggles</div>
+      <div class="sub" id="statusText">Idle</div>
+    </div>
+    <div class="card">
+      <div class="label">Streaming FPS</div>
+      <div class="big"><span id="fpsVal">--</span><span class="unit">fps</span></div>
+      <div class="sub" id="fpsSub">shown -- · goggles rx --</div>
+    </div>
+    <div class="card">
+      <div class="label">Encoding Latency</div>
+      <div class="big"><span id="latVal">-- / --</span><span class="unit">ms</span></div>
+      <div class="sub">p50 / p95</div>
+    </div>
+    <div class="card">
+      <div class="label">Dropped Frames</div>
+      <div class="big"><span id="dropVal">--</span></div>
+      <div class="sub" id="dropSub">dropped -- · late -- </div>
+    </div>
+  </section>
+
+  <section class="minis">
+    <span>Bitrate <b id="miniBitrate">--</b> Mbit/s</span>
+    <span>Keyframes <b id="miniKeys">--</b></span>
+    <span>Decode <b id="miniDecode">--</b> &micro;s</span>
+    <span>Run state <b id="runState">idle</b></span>
+  </section>
+
+  <main class="main">
+    <section class="panel settings">
+      <h2>Settings</h2>
+      <div class="grid">
+        <label>Monitor<select id="selMonitor"></select></label>
+        <label>Resolution<select id="selResolution"></select></label>
+        <label>FPS<select id="selFps"></select></label>
+        <label>Bitrate (Mbps)<select id="selBitrate"></select></label>
+        <label class="wide">Encoder<select id="selEncoder"></select></label>
+      </div>
+      <h2 class="adv">Advanced</h2>
+      <div class="grid">
+        <label>B-Frames<select id="selBframes"></select></label>
+        <label>Keyframe interval (s)<select id="selKeyint"></select></label>
+        <label>Frame Queue<select id="selQueue"></select></label>
+        <label class="toggle"><input type="checkbox" id="chkLowLat" checked><span class="slider"></span> Low-Latency</label>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+
+    <section class="panel logpanel">
+      <div class="loghead"><h2>Error Log</h2><button id="btnClear" class="btn small">Clear</button></div>
+      <div id="log" class="log" role="log"></div>
+    </section>
+  </main>
+</div>
+<!-- mock.js must come first so the fallback api exists when app.js initialises -->
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

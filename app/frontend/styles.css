@@ -1,0 +1,54 @@
+:root{--bg:#111318;--panel:#1a1d24;--panel2:#20242d;--line:#2b303b;--text:#e6e8ee;--dim:#8b92a3;
+--green:#3ecf75;--yellow:#f0b429;--red:#f0524f;--blue:#4c8dff;--grey:#6b7280}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+font:14px/1.35 "Segoe UI",system-ui,sans-serif}
+#app{height:100vh;display:flex;flex-direction:column;padding:12px 16px;gap:10px;min-height:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.title{font-size:18px;font-weight:600}.arrow{color:var(--blue)}.ver{font-size:12px;color:var(--dim);margin-left:6px}
+.topbtns{display:flex;gap:8px;align-items:center}.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 14px;
+font:inherit;font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--blue)}
+.btn.primary{background:#1f6f43;border-color:#2a8f58}.btn.danger{background:#7a2b2b;border-color:#a33d3d}
+.btn.small{padding:3px 10px;font-weight:500;font-size:12px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:128px}
+.label{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.unit{font-size:15px;color:var(--dim);margin-left:6px;font-weight:500}
+.sub{color:var(--dim);font-size:12.5px;margin-top:6px}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:var(--grey)}
+.badge.disconnected{background:#4b5160}.badge.detecting{background:#8a6a10;color:#ffe9a8}
+.badge.connected{background:#1f7a46}
+.badge.disconnected::before,.badge.detecting::before,.badge.connected::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:currentColor}
+.badge.detecting::before{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.minis{display:flex;gap:28px;color:var(--dim);font-size:13px;padding:0 4px}
+.minis b{color:var(--text);font-variant-numeric:tabular-nums}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr;gap:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:0}
+.panel h2{margin:0 0 8px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.panel h2.adv{margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);min-width:0}
+.grid .wide{grid-column:1/-1}
+select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit}
+select:disabled,input:disabled+.slider{opacity:.45}
+select option:disabled{color:#666}
+.grid label.toggle{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:14px;align-self:end;padding-bottom:6px}
+.toggle input{display:none}
+.slider{width:38px;height:20px;border-radius:10px;background:#3a3f4b;position:relative;flex:none}
+.slider::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle input:checked+.slider{background:var(--green)}
+.toggle input:checked+.slider::after{left:20px}
+.hint{margin-top:12px;font-size:12px;color:var(--yellow);min-height:16px}
+.logpanel{display:flex;flex-direction:column}
+.loghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.loghead h2{margin:0}
+.log{flex:1;min-height:0;overflow-y:auto;background:#0d0f13;border:1px solid var(--line);border-radius:6px;padding:8px 10px;
+font:12.5px/1.5 Consolas,"Cascadia Mono",monospace}
+.log div{white-space:pre-wrap;word-break:break-word}
+.log .ts{color:#59606f;margin-right:8px}
+.log .info{color:#c3c8d4}.log .warn{color:var(--yellow)}.log .error{color:var(--red)}
+.log::-webkit-scrollbar{width:8px}.log::-webkit-scrollbar-thumb{background:#2b303b;border-radius:4px}
