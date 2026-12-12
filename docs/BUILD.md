@@ -50,7 +50,11 @@ $exe = "installer-out\app-dist\FPV-Sim-DJI-Goggles-3\FPV-Sim-DJI-Goggles-3.exe"
 
 - **Portable zip:** `scripts\build_app.ps1` leaves the folder in `installer-out\`;
   zip it (`FPV-Sim-DJI-Goggles-3-portable.zip`) and share — users extract and run the exe.
-- **Proper Setup.exe** (Start Menu / Desktop shortcuts): install Inno Setup and
-  wrap the `app-dist` folder; not scripted here yet.
+- **Proper Setup.exe** (per-user install, no admin; Start Menu + optional Desktop
+  shortcut): install Inno Setup 6, then compile `packaging\installer.iss`:
+  ```powershell
+  & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" packaging\installer.iss
+  ```
+  Output: `installer-out\setup\FPV-Sim-DJI-Goggles-3-Setup-<ver>.exe` (~66 MB).
 
 `installer-out/` is git-ignored — distribute the zip via a GitHub Release, not the repo.
