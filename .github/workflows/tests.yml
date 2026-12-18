@@ -1,0 +1,24 @@
+# Our own lightweight CI: run the app's backend tests.
+# (This replaces the upstream project's heavier workflows, which were removed.)
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install test deps
+        run: python -m pip install --upgrade pip pytest
+      - name: Run backend tests
+        run: python -m pytest app/backend/tests -q
